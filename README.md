@@ -1,25 +1,27 @@
-# Millennium Falcon · 1:1 Hyperspace AR
+# Millennium Falcon · 1:1 Hyperspace AR (Photo Real + Anime)
 
-A true **1:1 human-scale** WebXR / Apple USDZ AR & Anime WebGL experience standing inside the padded access hallway before the cockpit of the **Millennium Falcon** while streaking through **hyperspace** — modeled directly in **Blender 5.3** from the original 1976 20th Century Fox *Pirate Starship Cockpit* architectural blueprint.
+A true **1:1 human-scale** WebXR / Apple USDZ AR & Dual-Style (**Photo Real** + **Anime**) WebGL experience standing inside the padded access hallway before the cockpit of the **Millennium Falcon** while streaking through **hyperspace** — modeled and ray-traced in **Blender 5.3 (Cycles OptiX)** from the original 1976 20th Century Fox *Pirate Starship Cockpit* architectural blueprint.
 
-![Live 60fps Anime Hallway View](renders/05a_live_anime_hallway.png)
+![Cycles OptiX Photo-Real Hallway View](renders/06a_photoreal_hallway_cycles.png)
 
 ## Live Experience
 - **Open on Phone, Headset, or Desktop**: https://spinorama.github.io/millennium-falcon-hyperspace-ar/
+  - Defaults to **Photo Real** (`?style=photo`) · 1-tap switch to **Anime** (`?style=anime`)
 
 ## Highlights
-- **True 1:1 Architectural Scale (`1 unit = 1 meter`)**:
-  - Standing spawn right inside the circular ribbed access corridor (`2.56 m` wide × `2.32 m` tall) looking through the `2.02 m` tapered trapezoidal bulkhead doorway into the `3.55 m` deep cockpit (`2.84 m` wide cabin tapering to the circular radial-spoke nose canopy) — complete with the 60° angled corridor bend behind you.
-  - **Empty, Walkable Film-Accurate Interior (No Characters)**: Contoured quilted vinyl corridor cushions, backlit louvered shoulder light boxes, elbow valve & gauge alcove, retracted blast-door edge, recessed keypad, dense glowing rear diagnostic console wall, 4 winged Corellian bucket seats with wide walkable center aisle, twin pushed-forward hyperdrive levers, wraparound glare shield with crosshair green radar CRTs, twin fighter yokes, side consoles, and 3-bank overhead switch arch (`46,632 tris` total).
-- **80s/90s OVA Sci-Fi Anime Style (Default) + Film PBR Toggle**:
-  - Real-time 3-band cel-shading with electric-cyan hyperspace bounce lighting, architectural ink outlines (`EdgesGeometry`), animated cockpit LED telemetry, diagonal anime canopy glass glints, and a 60fps GLSL cel-stepped hyperspace vortex + 320 3D streaking star-spears + interactive **Jump to Lightspeed** sequence.
+- **Photo Real "Used Future" Engine (Default)**:
+  - Full weathered PBR texture suite generated & baked in Blender 5.3: dirty pebbled corridor vinyl cushions, scratched painted Corellian hull steel, fine aviation satin-enamel dark consoles & canopy mullions, scuffed oiled steel floor grates, distressed saddle-tan aviation leather bucket seats, brushed chrome levers, frosted acrylic corridor light diffusers, and backlit green crosshair radar + cyan astrogation CRT displays.
+  - Real-time procedural HDR reflection map (`PMREMGenerator`), `PCFSoftShadowMap` dynamic shadows streaming through the radial canopy mullions, `MeshPhysicalMaterial` reflective cockpit glass, and an ILM optical-printer multi-layer GLSL hyperspace vortex + 360 streaking star-needles.
+- **80s/90s OVA Sci-Fi Anime Counterpart (`Photo | Anime` Switch)**:
+  - Instant 1-tap toggle (hotkey `V`) between **Photo Real** and hand-inked 3-band **Anime Cel-Shading** (`EdgesGeometry` outlines, bold stepped cobalt/cyan hyperspace vortex, diagonal glass glint streaks) — works live in Desktop, Mobile, AND 1:1 WebXR AR!
+- **True 1:1 Architectural Scale (`1 unit = 1 meter`, Empty Walkable Interior — No Characters)**:
+  - Circular padded corridor (`2.56 m` × `2.32 m`) with 60° angled bend, louvered shoulder light boxes, mechanical elbow valve/gauge alcove, recessed keypad, retracted blast-door edge, trapezoidal doorway (`2.02 m` tall), dense glowing rear diagnostic wall, 4 winged Corellian bucket seats with wide walkable central aisle, pushed-forward twin hyperdrive levers, twin fighter yokes, side consoles, and 3-bank overhead switch arch (`46,632` triangles).
 - **Cross-Platform 1:1 AR + Ultra-Simple UI**:
-  - **Android Chrome / XR Headsets**: Native WebXR `immersive-ar` (`local-floor`) — physically walk down the hallway through the doorway into the cockpit while hyperspace rushes outside the glass.
-  - **iPhone / iPad Safari**: Native 1:1 Apple AR Quick Look (`assets/falcon_cockpit_ar.usdz`, `1.05 MB`) with embedded animated hyperspace tunnel.
-  - **Android Fallback**: Google ARCore Scene Viewer (`assets/falcon_cockpit_ar.glb`, `2.85 MB`).
-  - **Desktop / Mobile Browser (No AR)**: Drag to look 360°, `WASD` / Arrow keys (or minimal touch walk stick on phones) to walk through the corridor & cockpit, or tap **Hallway / Cockpit** to glide smoothly.
+  - **Android Chrome / XR Headsets**: Native WebXR `immersive-ar` (`local-floor`) — physically walk down the hallway through the doorway into the cockpit.
+  - **iPhone / iPad Safari**: Native 1:1 Apple AR Quick Look ([falcon_cockpit_ar.usdz](assets/falcon_cockpit_ar.usdz), `~4 MB`) with full weathered PBR textures & animated photoreal hyperspace tunnel.
+  - **Desktop & Mobile Browsers (No AR)**: Drag to look 360°, `WASD` / Arrows or touch walk stick, or tap **Hallway / Cockpit** to glide smoothly.
 
-## Progress Renders
+## Progress & Look-Dev Renders
 
 | Stage | Render |
 | --- | --- |
@@ -29,11 +31,16 @@ A true **1:1 human-scale** WebXR / Apple USDZ AR & Anime WebGL experience standi
 | **3b. Interior Detail — Behind Pilot Seats** | ![Interior Cockpit](renders/03b_cockpit_behind_seats.png) |
 | **3c. Interior Detail — Rear Bulkhead Wall** | ![Rear Wall](renders/03c_cockpit_rear_wall.png) |
 | **3d. 1976 Blueprint Cutaway Verification** | ![Cutaway](renders/03d_cutaway_overview.png) |
-| **4a. Blender Hyperspace Hero — Hallway** | ![Hero Hallway](renders/04_hyperspace_hallway_hero.png) |
-| **4b. Blender Hyperspace Hero — Cockpit** | ![Hero Cockpit](renders/04b_hyperspace_cockpit_hero.png) |
+| **4. Live 60fps Anime WebGL — Hallway** | ![Live Anime Hallway](renders/05a_live_anime_hallway.png) |
 | **5. Live 60fps Anime WebGL — Cockpit** | ![Live Anime Cockpit](renders/05b_live_anime_cockpit.png) |
+| **6a. Cycles OptiX Photo-Real — Hallway** | ![Photo Hallway](renders/06a_photoreal_hallway_cycles.png) |
+| **6b. Cycles OptiX Photo-Real — Cockpit** | ![Photo Cockpit](renders/06b_photoreal_cockpit_cycles.png) |
+| **6c. Cycles OptiX Photo-Real — Rear Wall & Leather Seats** | ![Photo Rear](renders/06c_photoreal_rear_cycles.png) |
+| **6d. Cycles OptiX Photo-Real — Avionics & Hyperdrive Levers** | ![Photo Console](renders/06d_photoreal_console_closeup_cycles.png) |
+| **7a. Live 60fps Photo-Real WebGL — Hallway** | ![Live Photo Hallway](renders/07a_live_photoreal_hallway.png) |
+| **7b. Live 60fps Photo-Real WebGL — Cockpit** | ![Live Photo Cockpit](renders/07b_live_photoreal_cockpit.png) |
 
 ## Controls
-- **Desktop**: Drag mouse to look · `W A S D` / Arrow keys to walk · `1` / `2` Hallway & Cockpit · `Space` Jump to Lightspeed · `V` Anime / Film toggle
-- **Mobile (No AR)**: 1-finger drag to look · Bottom-left stick to walk · Tap **Hallway / Cockpit**
+- **Desktop**: Drag mouse to look · `W A S D` / Arrow keys to walk · `1` / `2` Hallway & Cockpit · `V` Photo / Anime toggle · `Space` Jump to Lightspeed
+- **Mobile (No AR)**: 1-finger drag to look · Bottom-left stick to walk · Tap **Hallway / Cockpit** & **Photo / Anime**
 - **1:1 AR**: Tap **Enter 1:1 AR** (or **1:1 AR** on iOS) and physically walk straight down the hallway into the cockpit!

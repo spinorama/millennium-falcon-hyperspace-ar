@@ -6,12 +6,10 @@
   <title>Millennium Falcon · 1:1 Hyperspace AR</title>
   <style>
     :root {
-      --ink: #070d1c;
-      --glass: rgba(8, 15, 32, 0.72);
-      --border: rgba(125, 224, 255, 0.28);
+      --glass: rgba(8, 13, 24, 0.72);
+      --border: rgba(155, 224, 255, 0.24);
       --cyan: #4de3ff;
-      --cyan-bright: #a6f4ff;
-      --amber: #ffba52;
+      --cyan-bright: #b5f6ff;
       --text: #eef6ff;
       --muted: rgba(214, 232, 255, 0.68);
     }
@@ -22,7 +20,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #040917;
+      background: #030712;
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Roboto, sans-serif;
       user-select: none;
@@ -41,13 +39,13 @@
       height: 100%;
     }
 
-    /* Subtle anime film-frame vignette (auto-hidden in AR passthrough) */
+    /* Subtle cinema lens vignette (auto-hidden in AR passthrough) */
     #vignette {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 4;
-      background: radial-gradient(ellipse at 50% 48%, transparent 56%, rgba(3, 7, 18, 0.46) 100%);
+      background: radial-gradient(ellipse at 50% 48%, transparent 52%, rgba(2, 5, 14, 0.56) 100%);
       transition: opacity 0.3s ease;
     }
     body.ar-active #vignette { opacity: 0; }
@@ -58,7 +56,7 @@
       inset: 0;
       pointer-events: none;
       z-index: 6;
-      background: radial-gradient(circle at 50% 46%, rgba(220, 252, 255, 0.92), rgba(77, 227, 255, 0.35) 55%, transparent 82%);
+      background: radial-gradient(circle at 50% 46%, rgba(225, 252, 255, 0.94), rgba(77, 227, 255, 0.36) 55%, transparent 82%);
       opacity: 0;
       transition: opacity 0.12s ease-out;
     }
@@ -73,12 +71,12 @@
       align-items: center;
       justify-content: center;
       gap: 14px;
-      background: radial-gradient(circle at 50% 45%, #0c1d42 0%, #040814 100%);
+      background: radial-gradient(circle at 50% 45%, #0c1b3b 0%, #030712 100%);
       transition: opacity 0.45s ease;
     }
     #loader.hidden { opacity: 0; pointer-events: none; }
     .loader-title {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       letter-spacing: 0.22em;
       text-transform: uppercase;
@@ -92,7 +90,7 @@
       overflow: hidden;
     }
     .loader-fill {
-      width: 12%;
+      width: 10%;
       height: 100%;
       background: linear-gradient(90deg, var(--cyan), #ffffff);
       box-shadow: 0 0 12px var(--cyan);
@@ -128,8 +126,7 @@
       background: var(--glass);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1.5px solid var(--border);
-      box-shadow: 2px 2px 0 rgba(4, 9, 22, 0.72);
+      border: 1px solid var(--border);
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.12em;
@@ -146,7 +143,7 @@
     .hint {
       padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(6, 12, 26, 0.56);
+      background: rgba(6, 12, 24, 0.56);
       border: 1px solid rgba(255, 255, 255, 0.10);
       font-size: 11px;
       color: var(--muted);
@@ -163,16 +160,16 @@
       transform: translateX(-50%);
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       padding: 5px;
       border-radius: 999px;
       background: var(--glass);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1.5px solid var(--border);
-      box-shadow: 0 10px 30px rgba(2, 6, 18, 0.55), 2px 2px 0 rgba(4, 9, 22, 0.75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(2, 6, 18, 0.60);
       pointer-events: auto;
-      max-width: calc(100vw - 24px);
+      max-width: calc(100vw - 20px);
     }
 
     .seg {
@@ -191,15 +188,15 @@
       font-family: inherit;
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.04em;
-      padding: 7px 12px;
+      letter-spacing: 0.03em;
+      padding: 7px 11px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
     }
     .btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.09); }
@@ -207,15 +204,15 @@
     .btn.active {
       background: rgba(77, 227, 255, 0.22);
       color: var(--cyan-bright);
-      box-shadow: inset 0 0 0 1px rgba(77, 227, 255, 0.52);
+      box-shadow: inset 0 0 0 1px rgba(77, 227, 255, 0.48);
     }
 
     .btn-ar {
       background: linear-gradient(135deg, #1ea8ff 0%, #4de3ff 100%);
       color: #041022;
       font-weight: 800;
-      padding: 8px 15px;
-      box-shadow: 0 0 18px rgba(77, 227, 255, 0.42);
+      padding: 8px 14px;
+      box-shadow: 0 0 18px rgba(77, 227, 255, 0.38);
     }
     .btn-ar:hover {
       background: linear-gradient(135deg, #42baff 0%, #8ef0ff 100%);
@@ -234,21 +231,20 @@
       box-shadow: inset 0 0 0 1px rgba(255, 96, 96, 0.5);
     }
 
-    /* Show only minimal AR controls during active WebXR AR session */
     #dock-ar { display: none; }
     body.ar-active #dock-main { display: none; }
     body.ar-active #dock-ar { display: flex; }
 
-    /* Minimal Touch Walk Pad (visible ONLY on touch devices when not in AR) */
+    /* Minimal Touch Walk Pad (visible ONLY on phones/tablets outside AR) */
     #touch-pad {
       position: fixed;
       bottom: max(84px, calc(env(safe-area-inset-bottom) + 68px));
       left: max(18px, env(safe-area-inset-left));
-      width: 92px;
-      height: 92px;
+      width: 90px;
+      height: 90px;
       border-radius: 50%;
       background: rgba(8, 15, 32, 0.45);
-      border: 1.5px solid rgba(125, 224, 255, 0.28);
+      border: 1.5px solid rgba(125, 224, 255, 0.26);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       pointer-events: auto;
@@ -259,8 +255,8 @@
     }
     body.touch-device:not(.ar-active) #touch-pad { display: flex; }
     #touch-knob {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       background: rgba(77, 227, 255, 0.34);
       border: 1.5px solid var(--cyan-bright);
@@ -289,7 +285,7 @@
       padding: 20px;
       border-radius: 18px;
       background: rgba(10, 18, 38, 0.96);
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
       text-align: center;
       display: flex;
@@ -314,9 +310,10 @@
       margin-top: 4px;
     }
 
-    @media (max-width: 520px) {
-      .btn { padding: 7px 9px; font-size: 11.5px; }
-      .btn-ar { padding: 7px 12px; }
+    @media (max-width: 560px) {
+      .dock { gap: 4px; padding: 4px; }
+      .btn { padding: 6px 8px; font-size: 11px; }
+      .btn-ar { padding: 6px 10px; }
       .hint { display: none; }
     }
   </style>
@@ -348,33 +345,37 @@
       <div class="hint" id="hint-pill">Drag to look · WASD to walk</div>
     </div>
 
-    <!-- Mobile Touch Walk Stick (auto-shown on touch devices outside AR) -->
+    <!-- Mobile Touch Walk Stick (auto-shown ONLY on touch devices outside AR) -->
     <div id="touch-pad" aria-label="Walk Joystick">
       <div id="touch-knob"></div>
     </div>
 
-    <!-- Simple Main Floating Dock -->
+    <!-- Ultra-Simple Floating Dock -->
     <div class="dock" id="dock-main">
-      <!-- Primary 1:1 AR Trigger (WebXR on Android/Quest, Native Quick Look on iOS, Info on Desktop) -->
       <button id="btn-ar" class="btn btn-ar" title="Stand inside the hallway in 1:1 AR">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.2L18.6 8 12 11.8 5.4 8 12 4.2zM5 9.8l6 3.4v6.4l-6-3.4V9.8zm8 9.8v-6.4l6-3.4v6.4l-6 3.4z"/></svg>
         <span id="btn-ar-label">1:1 AR</span>
       </button>
 
       <!-- Hidden native Apple Quick Look 1:1 USDZ trigger -->
-      <a id="ios-quicklook" rel="ar" href="./assets/falcon_cockpit_ar.usdz#allowsContentScaling=0" style="display:none;">
+      <a id="ios-quicklook" rel="ar" href="./assets/falcon_cockpit_ar.usdz?v=2#allowsContentScaling=0" style="display:none;">
         <img src="./assets/poster.png" alt="Millennium Falcon 1:1 AR" />
       </a>
 
-      <!-- 2-Way Walk Viewpoint -->
+      <!-- Viewpoint Switch -->
       <div class="seg" role="group" aria-label="Viewpoint">
         <button id="btn-hallway" class="btn active">Hallway</button>
         <button id="btn-cockpit" class="btn">Cockpit</button>
       </div>
 
-      <!-- Compact Experience Toggles -->
+      <!-- Visual Style Switch: Photo Real vs Anime -->
+      <div class="seg" role="group" aria-label="Visual Style">
+        <button id="btn-style-photo" class="btn active">Photo</button>
+        <button id="btn-style-anime" class="btn">Anime</button>
+      </div>
+
       <button id="btn-jump" class="btn" title="Drop out & jump to hyperspace">Jump</button>
-      <button id="btn-anime" class="btn active" title="Toggle Anime Cel / Film shading">Anime</button>
+
       <button id="btn-audio" class="btn" title="Toggle Hyperdrive Hum" aria-label="Toggle Sound">
         <svg id="icon-sound-off" viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
         <svg id="icon-sound-on" viewBox="0 0 24 24" style="display:none;"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
@@ -383,9 +384,12 @@
 
     <!-- Minimal Active WebXR AR Dock -->
     <div class="dock" id="dock-ar">
-      <button id="btn-ar-recenter" class="btn active">Recenter Here</button>
+      <button id="btn-ar-recenter" class="btn active">Recenter</button>
+      <div class="seg" role="group" aria-label="AR Style">
+        <button id="btn-ar-photo" class="btn active">Photo</button>
+        <button id="btn-ar-anime" class="btn">Anime</button>
+      </div>
       <button id="btn-ar-jump" class="btn">Jump</button>
-      <button id="btn-ar-anime" class="btn active">Anime</button>
       <button id="btn-ar-exit" class="btn btn-exit">Exit AR</button>
     </div>
 
@@ -409,13 +413,16 @@
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
     // =========================================================================
-    // 1. DEVICE DETECTION & DOM REFERENCES
+    // 1. DEVICE DETECTION, URL PRESET & DOM REFS
     // =========================================================================
     const ua = navigator.userAgent || '';
     const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     const isAndroid = /Android/i.test(ua);
     const isTouch = isIOS || isAndroid || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
     if (isTouch) document.body.classList.add('touch-device');
+
+    const params = new URLSearchParams(window.location.search);
+    const initialStyle = (params.get('style') || '').toLowerCase() === 'anime' ? 'anime' : 'photo';
 
     const stage = document.getElementById('stage');
     const loaderEl = document.getElementById('loader');
@@ -427,105 +434,162 @@
     const iosQuickLook = document.getElementById('ios-quicklook');
     const btnHallway = document.getElementById('btn-hallway');
     const btnCockpit = document.getElementById('btn-cockpit');
+    const btnStylePhoto = document.getElementById('btn-style-photo');
+    const btnStyleAnime = document.getElementById('btn-style-anime');
     const btnJump = document.getElementById('btn-jump');
-    const btnAnime = document.getElementById('btn-anime');
     const btnAudio = document.getElementById('btn-audio');
     const iconSoundOff = document.getElementById('icon-sound-off');
     const iconSoundOn = document.getElementById('icon-sound-on');
     const btnARRecenter = document.getElementById('btn-ar-recenter');
-    const btnARJump = document.getElementById('btn-ar-jump');
+    const btnARPhoto = document.getElementById('btn-ar-photo');
     const btnARAnime = document.getElementById('btn-ar-anime');
+    const btnARJump = document.getElementById('btn-ar-jump');
     const btnARExit = document.getElementById('btn-ar-exit');
     const arModal = document.getElementById('ar-modal');
     const btnCopyUrl = document.getElementById('btn-copy-url');
     const btnCloseModal = document.getElementById('btn-close-modal');
 
     if (isTouch) hintPill.textContent = 'Drag to look · Stick to walk';
-
-    // Prevent WebXR from intercepting touches on UI controls
     document.getElementById('ui').addEventListener('beforexrselect', (e) => e.preventDefault());
 
     // =========================================================================
-    // 2. THREE.JS RENDERER, SCENE & CAMERA (1:1 METERS, Y-UP, -Z FORWARD)
+    // 2. THREE.JS RENDERER, SCENE, SHADOWS & PROCEDURAL STUDIO/HYPERSPACE IBL
     // =========================================================================
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 1.16;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.xr.enabled = true;
     stage.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const SPACE_BG = new THREE.Color(0x030816);
+    const SPACE_BG = new THREE.Color(0x020612);
     scene.background = SPACE_BG;
 
-    const camera = new THREE.PerspectiveCamera(64, window.innerWidth / window.innerHeight, 0.05, 160);
+    // Build real-time HDR PMREM Reflection Environment (Hyperspace Cyan Front + Warm Tungsten Ceiling!)
+    // Gives PBR brushed chrome, oiled floor grates, leather cushions & physical canopy glass true photorealism!
+    function buildCinemaEnvMap() {
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0x070c18);
 
-    // Master World Root (shifted dynamically when entering 1:1 WebXR AR so floor = y=0 & user starts in hallway!)
+      const addCard = (col, intensity, pos, rot, w, h) => {
+        const m = new THREE.Mesh(
+          new THREE.PlaneGeometry(w, h),
+          new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(intensity), side: THREE.DoubleSide })
+        );
+        m.position.set(...pos);
+        m.rotation.set(...rot);
+        envScene.add(m);
+      };
+
+      // Blazing Electric Cyan-White Hyperspace Front Wall (-Z)
+      addCard(0x52cfff, 4.2, [0, 1.5, -10], [0, 0, 0], 14, 10);
+      addCard(0xd4f8ff, 6.5, [0, 1.2, -9.8], [0, 0, 0], 5.5, 4.5);
+      // Warm Tungsten Overhead Corridor Fluorescent Strips (+Y)
+      addCard(0xffddb0, 3.0, [0, 7, 1.5], [Math.PI / 2, 0, 0], 4.5, 11);
+      addCard(0xffe9cc, 2.2, [-4.5, 4.5, 1.5], [Math.PI / 3, 0.5, 0], 3.2, 10);
+      addCard(0xffe9cc, 2.2, [ 4.5, 4.5, 1.5], [Math.PI / 3, -0.5, 0], 3.2, 10);
+      // Subtle cool cabin side reflections & dark metallic floor bounce
+      addCard(0x285082, 1.2, [-8, 1.0, -3], [0, Math.PI / 2, 0], 10, 6);
+      addCard(0x285082, 1.2, [ 8, 1.0, -3], [0, -Math.PI / 2, 0], 10, 6);
+      addCard(0x1b2330, 0.7, [0, -6, -1], [-Math.PI / 2, 0, 0], 16, 16);
+
+      const rt = pmrem.fromScene(envScene, 0.035);
+      pmrem.dispose();
+      return rt.texture;
+    }
+    const photoEnvMap = buildCinemaEnvMap();
+    scene.environment = photoEnvMap;
+
+    const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.05, 160);
+
     const worldRoot = new THREE.Group();
     worldRoot.name = 'FalconWorldRoot';
     scene.add(worldRoot);
 
-    // Coordinate alignment from Blender (X, Y, Z) -> Three.js (X, Z, -Y):
-    //   Hallway straight floor:  z = +0.55 to -1.85, x = -0.58..+0.58, y = 0
-    //   Doorway bulkhead:        z = -1.85 to -2.12, clear x = -0.38..+0.38
-    //   Cockpit walkable aisle:  z = -2.12 to -3.62, x = -0.40..+0.40 (between rear seats!)
-    //   Pilot/Co-Pilot chairs:   z = -4.02, x = ±0.49
-    //   Canopy nose viewport:    z = -5.62, y = 1.22
     const EYE_HEIGHT = 1.56;
     const VIEW_HALLWAY = { pos: new THREE.Vector3(0.0, EYE_HEIGHT, 0.34), yaw: 0.0, pitch: -0.04 };
     const VIEW_COCKPIT = { pos: new THREE.Vector3(0.0, EYE_HEIGHT, -3.22), yaw: 0.0, pitch: -0.06 };
+    const VIEW_REAR    = { pos: new THREE.Vector3(0.0, 1.48, -4.10), yaw: Math.PI, pitch: -0.04 };
+
+    const initViewParam = (params.get('view') || '').toLowerCase();
+    const startView = initViewParam === 'cockpit' ? VIEW_COCKPIT : (initViewParam === 'rear' ? VIEW_REAR : VIEW_HALLWAY);
 
     const camState = {
-      pos: VIEW_HALLWAY.pos.clone(),
-      targetPos: VIEW_HALLWAY.pos.clone(),
-      yaw: VIEW_HALLWAY.yaw,
-      pitch: VIEW_HALLWAY.pitch,
-      targetYaw: VIEW_HALLWAY.yaw,
-      targetPitch: VIEW_HALLWAY.pitch,
+      pos: startView.pos.clone(),
+      targetPos: startView.pos.clone(),
+      yaw: startView.yaw,
+      pitch: startView.pitch,
+      targetYaw: startView.yaw,
+      targetPitch: startView.pitch,
       gliding: false,
     };
+    if (initViewParam === 'cockpit') {
+      btnHallway.classList.remove('active');
+      btnCockpit.classList.add('active');
+    }
 
     // =========================================================================
-    // 3. LIGHTING (WARM IVORY HALLWAY vs ELECTRIC CYAN HYPERSPACE CONTRAST!)
+    // 3. CINEMA PHOTO-REAL & ANIME LIGHTING RIG (WITH REAL-TIME SHADOWS!)
     // =========================================================================
-    const hemiLight = new THREE.HemisphereLight(0x88c8ff, 0x3b2f24, 0.85);
+    const hemiLight = new THREE.HemisphereLight(0x6db6f0, 0x261e16, 0.52);
     worldRoot.add(hemiLight);
 
-    // Hero Hyperspace flood streaming straight through the canopy down the hallway!
-    const hyperDirLight = new THREE.DirectionalLight(0x52d6ff, 2.4);
-    hyperDirLight.position.set(0.0, 2.2, -10.0);
-    hyperDirLight.target.position.set(0.0, 0.9, 1.0);
+    // Shadow-casting Hyperspace Flood streaming IN through the radial canopy mullions!
+    const hyperDirLight = new THREE.DirectionalLight(0x5ed6ff, 3.2);
+    hyperDirLight.position.set(0.0, 2.35, -9.5);
+    hyperDirLight.target.position.set(0.0, 0.85, 1.2);
+    hyperDirLight.castShadow = true;
+    hyperDirLight.shadow.mapSize.set(1024, 1024);
+    hyperDirLight.shadow.camera.near = 1.0;
+    hyperDirLight.shadow.camera.far = 16.0;
+    hyperDirLight.shadow.camera.left = -2.6;
+    hyperDirLight.shadow.camera.right = 2.6;
+    hyperDirLight.shadow.camera.top = 2.8;
+    hyperDirLight.shadow.camera.bottom = -1.2;
+    hyperDirLight.shadow.bias = -0.0008;
+    hyperDirLight.shadow.normalBias = 0.025;
     worldRoot.add(hyperDirLight);
     worldRoot.add(hyperDirLight.target);
 
-    // Pulsing cyan hyperspace nose glow inside canopy
-    const hyperNoseLight = new THREE.PointLight(0x3ad5ff, 5.2, 9.5, 1.5);
-    hyperNoseLight.position.set(0.0, 1.38, -5.25);
+    // Intense pulsing cyan nose rim light right inside the windshield
+    const hyperNoseLight = new THREE.PointLight(0x4ad8ff, 7.5, 10.5, 1.45);
+    hyperNoseLight.position.set(0.0, 1.38, -5.20);
     worldRoot.add(hyperNoseLight);
 
-    // Warm ivory corridor practical lights (creates iconic warm hallway vs cyan cockpit anime look!)
-    const hallWarm1 = new THREE.PointLight(0xffdfba, 3.2, 5.5, 1.6);
-    hallWarm1.position.set(0.0, 2.05, -0.95);
+    // Subtle console glow under the glare shield
+    const dashGlowLight = new THREE.PointLight(0x3ce8d8, 1.8, 3.4, 1.8);
+    dashGlowLight.position.set(0.0, 1.05, -4.55);
+    worldRoot.add(dashGlowLight);
+
+    // Warm 1977 Tungsten Corridor Practicals (contrasting dirty warm ivory hallway against blue hyperspace!)
+    const hallWarm1 = new THREE.PointLight(0xffd29d, 4.4, 5.8, 1.55);
+    hallWarm1.position.set(0.0, 2.02, -0.95);
+    hallWarm1.castShadow = true;
+    hallWarm1.shadow.mapSize.set(512, 512);
+    hallWarm1.shadow.bias = -0.0015;
     worldRoot.add(hallWarm1);
 
-    const hallWarm2 = new THREE.PointLight(0xffd7a8, 2.8, 5.5, 1.6);
-    hallWarm2.position.set(-0.2, 2.02, 0.45);
+    const hallWarm2 = new THREE.PointLight(0xffcb8e, 3.8, 5.8, 1.55);
+    hallWarm2.position.set(-0.15, 2.00, 0.45);
     worldRoot.add(hallWarm2);
 
-    const hallElbowWarm = new THREE.PointLight(0xffcfa0, 2.5, 5.5, 1.6);
-    hallElbowWarm.position.set(-1.55, 2.02, 1.35);
+    const hallElbowWarm = new THREE.PointLight(0xffc380, 3.4, 5.8, 1.55);
+    hallElbowWarm.position.set(-1.55, 2.00, 1.35);
     worldRoot.add(hallElbowWarm);
 
-    // Cockpit practical console bounce
-    const cockpitFill = new THREE.PointLight(0x88d4ff, 1.9, 5.5, 1.6);
-    cockpitFill.position.set(0.0, 1.95, -2.95);
+    // Soft cockpit rear-wall practical fill
+    const cockpitFill = new THREE.PointLight(0xaad6ff, 2.2, 5.5, 1.55);
+    cockpitFill.position.set(0.0, 1.88, -2.78);
     worldRoot.add(cockpitFill);
 
     // =========================================================================
-    // 4. REAL-TIME 60FPS ANIME HYPERSPACE TUNNEL (GLSL VORTEX + 3D STAR SPEARS)
+    // 4. DUAL-MODE 60FPS HYPERSPACE VORTEX (PHOTO ILM OPTICAL vs ANIME CEL)
     // =========================================================================
     const hyperGroup = new THREE.Group();
     hyperGroup.name = 'RealtimeHyperspace';
@@ -533,13 +597,11 @@
 
     const hyperUniforms = {
       uTime:        { value: 0.0 },
-      uHyperFactor: { value: 1.0 },   // 1.0 = full hyperspace cruise, 0.0 = starfield
-      uAnime:       { value: 1.0 },   // 1.0 = crisp cel-stepped anime vortex, 0.0 = smooth filmic
+      uHyperFactor: { value: 1.0 },
+      uAnime:       { value: initialStyle === 'anime' ? 1.0 : 0.0 },
       uFlash:       { value: 0.0 },
     };
 
-    // Paraboloid hyperspace envelope wrapping tightly outside the canopy (z = -3.55 -> -22.0)
-    // BackSide only, plus dark outer occlusion shell in AR so it NEVER bleeds into the real room behind!
     function buildParaboloidGeometry(zStart, zEnd, rBase, rMid, segsU, segsV) {
       const geo = new THREE.BufferGeometry();
       const positions = [];
@@ -548,11 +610,9 @@
       const yCtr = 1.22;
 
       for (let iv = 0; iv <= segsV; iv++) {
-        const v = iv / segsV; // 0 = near canopy aft, 1 = deep center vanishing core!
+        const v = iv / segsV;
         const z = THREE.MathUtils.lerp(zStart, zEnd, Math.pow(v, 1.15));
-        // Aim deep vanishing core slightly lower so standing eye height (1.56m) centers it right inside the circular bullseye!
         const yRow = THREE.MathUtils.lerp(yCtr, 0.72, Math.pow(v, 1.35));
-        // Radius stays strictly outside cockpit shell (r >= 1.88 at z=-3.55), then tapers cleanly to point at v=1
         let r;
         if (v < 0.25) {
           r = THREE.MathUtils.lerp(rBase, rMid, v / 0.25);
@@ -575,7 +635,6 @@
           const b = a + stride;
           const c = b + 1;
           const d = a + 1;
-          // Inside-facing winding (visible looking out from cockpit!)
           indices.push(a, c, b, a, d, c);
         }
       }
@@ -586,10 +645,10 @@
       return geo;
     }
 
-    const vortexGeo = buildParaboloidGeometry(-3.55, -24.0, 1.88, 3.15, 64, 36);
+    const vortexGeo = buildParaboloidGeometry(-3.55, -24.0, 1.88, 3.15, 72, 40);
     const vortexMat = new THREE.ShaderMaterial({
       uniforms: hyperUniforms,
-      side: THREE.FrontSide, // indices already wound inward!
+      side: THREE.FrontSide,
       depthWrite: true,
       vertexShader: /* glsl */`
         varying vec2 vUv;
@@ -611,20 +670,16 @@
           return fract(p.x * p.y);
         }
 
-        // Seamless cyclic noise in angle u (wraps mod period)
         float cycNoise(float u, float v, float period) {
           float gu = u * period;
           float iu = floor(gu);
           float fu = fract(gu);
           fu = fu * fu * (3.0 - 2.0 * fu);
-
           float iv = floor(v);
           float fv = fract(v);
           fv = fv * fv * (3.0 - 2.0 * fv);
-
           float i0 = mod(iu, period);
           float i1 = mod(iu + 1.0, period);
-
           float a = hash21(vec2(i0, iv));
           float b = hash21(vec2(i1, iv));
           float c = hash21(vec2(i0, iv + 1.0));
@@ -634,55 +689,58 @@
 
         void main() {
           float u = vUv.x;
-          float v = vUv.y; // 0 near canopy rim -> 1 bright vanishing core!
+          float v = vUv.y;
 
-          // --- REALSPACE STARFIELD LAYER (visible when uHyperFactor < 1) ---
-          float starGridU = floor(u * 96.0);
-          float starGridV = floor(v * 48.0);
-          float starRand = hash21(vec2(starGridU, starGridV));
-          vec2 starCell = vec2(fract(u * 96.0) - 0.5, fract(v * 48.0) - 0.5);
-          float starDot = smoothstep(0.18, 0.03, length(starCell)) * step(0.90, starRand);
-          float twinkle = 0.72 + 0.28 * sin(uTime * 3.5 + starRand * 40.0);
-          vec3 starSpace = vec3(0.008, 0.014, 0.036) + vec3(0.75, 0.88, 1.0) * starDot * twinkle;
+          // --- REALSPACE STARFIELD ---
+          float sU = floor(u * 112.0);
+          float sV = floor(v * 56.0);
+          float sR = hash21(vec2(sU, sV));
+          vec2 sCell = vec2(fract(u * 112.0) - 0.5, fract(v * 56.0) - 0.5);
+          float sDot = smoothstep(0.16, 0.02, length(sCell)) * step(0.89, sR);
+          float tw = 0.72 + 0.28 * sin(uTime * 3.5 + sR * 40.0);
+          vec3 starSpace = vec3(0.005, 0.010, 0.026) + vec3(0.82, 0.90, 1.0) * sDot * tw;
 
-          // --- HYPERSPACE VORTEX TUNNEL LAYER ---
-          // Logarithmic depth coordinate rushes rapidly OUTWARD from center core (v=1 -> v=0)
-          float depth = log(max(0.035, 1.0 - v * 0.94));
-          float speed1 = uTime * 3.4;
-          float speed2 = uTime * 5.8;
-          float swirlU = fract(u + sin(uTime * 0.35 + v * 3.0) * 0.012);
+          // --- SHARED LOG-TUNNEL MOTION ---
+          float depth = log(max(0.032, 1.0 - v * 0.945));
+          float swirlU = fract(u + sin(uTime * 0.30 + v * 2.8) * 0.010);
 
-          // Multi-layer hyperspace energy ribbons
-          float n1 = cycNoise(swirlU, depth * 2.2 + speed1, 18.0);
-          float n2 = cycNoise(fract(swirlU + 0.37), depth * 4.4 + speed2, 36.0);
-          float n3 = cycNoise(fract(swirlU + 0.13), depth * 8.5 + uTime * 8.2, 72.0);
+          float n1 = cycNoise(swirlU, depth * 2.0 + uTime * 3.2, 16.0);
+          float n2 = cycNoise(fract(swirlU + 0.37), depth * 4.2 + uTime * 5.6, 36.0);
+          float n3 = cycNoise(fract(swirlU + 0.13), depth * 8.2 + uTime * 8.4, 72.0);
+          float n4 = cycNoise(fract(swirlU + 0.61), depth * 14.0 + uTime * 11.5, 160.0);
 
-          // Crisp anime longitudinal speed-lines!
+          // 1) PHOTOREALISTIC ILM OPTICAL-PRINTER HYPERSPACE
+          float mist = n1 * 0.52 + n2 * 0.33 + n3 * 0.15;
+          float wisps = pow(smoothstep(0.36, 0.92, n2 * 0.45 + n3 * 0.55), 1.65);
+          float fineStreaks = pow(smoothstep(0.58, 0.96, n4 * 0.72 + n3 * 0.28), 2.1);
+          float hotNeedles  = pow(smoothstep(0.76, 0.985, n4), 2.4);
+          float photoCore   = pow(smoothstep(0.40, 1.0, v), 2.6);
+          float photoHalo   = pow(smoothstep(0.08, 0.96, v), 1.35) * 0.52;
+
+          vec3 pCol = vec3(0.008, 0.022, 0.085);
+          pCol += vec3(0.035, 0.140, 0.420) * (mist * 0.95 + photoHalo);
+          pCol += vec3(0.140, 0.480, 0.960) * wisps * (0.70 + 0.50 * v);
+          pCol += vec3(0.380, 0.800, 1.000) * fineStreaks * 1.15;
+          pCol += vec3(0.950, 0.980, 1.000) * (hotNeedles * 1.10 + photoCore * 1.25);
+          // Subtle photographic film shoulder compression
+          pCol = pCol / (1.0 + pCol * 0.28);
+
+          // 2) 80s/90s OVA SCI-FI ANIME CEL-STEPPED HYPERSPACE
           float streakA = smoothstep(0.56, 0.88, n2 * 0.65 + n3 * 0.55);
           float streakB = smoothstep(0.74, 0.96, n3);
           float cloudBand = n1 * 0.65 + n2 * 0.35;
+          float celCloud = floor(cloudBand * 4.0) / 3.4;
+          float celStreak = smoothstep(0.32, 0.38, streakA) * 0.82 + smoothstep(0.70, 0.76, streakA) * 0.35;
+          float aCore = pow(smoothstep(0.45, 1.0, v), 2.3);
+          float aHalo = pow(smoothstep(0.18, 0.98, v), 1.4) * 0.45;
 
-          // Cel-stepped anime quantization vs smooth filmic gradient!
-          float celCloud = mix(cloudBand, floor(cloudBand * 4.0) / 3.4, uAnime * 0.72);
-          float celStreak = mix(streakA, smoothstep(0.32, 0.38, streakA) * 0.82 + smoothstep(0.70, 0.76, streakA) * 0.35, uAnime);
+          vec3 aCol = mix(vec3(0.015, 0.045, 0.16), vec3(0.06, 0.24, 0.64), clamp(celCloud * 1.15 + aHalo, 0.0, 1.0));
+          aCol = mix(aCol, vec3(0.24, 0.80, 1.00), clamp(celStreak * 0.92 + aCore * 0.75, 0.0, 1.0));
+          aCol = mix(aCol, vec3(0.95, 0.99, 1.00), clamp(streakB * 0.92 + pow(aCore, 1.8) * 0.95, 0.0, 1.0));
 
-          // Bright white-cyan vanishing core flare right through the front circular nose bullseye!
-          float core = pow(smoothstep(0.45, 1.0, v), 2.3);
-          float innerHalo = pow(smoothstep(0.18, 0.98, v), 1.4) * 0.45;
-
-          // Classic Star Wars + 90s OVA Anime Hyperspace Palette
-          vec3 deepVoid   = vec3(0.015, 0.045, 0.16);
-          vec3 cobaltMid  = vec3(0.06,  0.24,  0.64);
-          vec3 cyanBright = vec3(0.24,  0.80,  1.00);
-          vec3 pureWhite  = vec3(0.95,  0.99,  1.00);
-
-          vec3 col = mix(deepVoid, cobaltMid, clamp(celCloud * 1.15 + innerHalo, 0.0, 1.0));
-          col = mix(col, cyanBright, clamp(celStreak * 0.92 + core * 0.75, 0.0, 1.0));
-          col = mix(col, pureWhite, clamp(streakB * 0.92 + pow(core, 1.8) * 0.95, 0.0, 1.0));
-
-          // Blend seamlessly between starfield and hyperspace during Jump transition!
-          vec3 finalCol = mix(starSpace, col, smoothstep(0.0, 1.0, uHyperFactor));
-          finalCol += vec3(0.75, 0.95, 1.0) * uFlash * (0.45 + 0.55 * v);
+          vec3 hyperCol = mix(pCol, aCol, uAnime);
+          vec3 finalCol = mix(starSpace, hyperCol, smoothstep(0.0, 1.0, uHyperFactor));
+          finalCol += vec3(0.78, 0.95, 1.0) * uFlash * (0.45 + 0.55 * v);
 
           gl_FragColor = vec4(finalCol, 1.0);
         }
@@ -692,26 +750,23 @@
     vortexMesh.renderOrder = -2;
     hyperGroup.add(vortexMesh);
 
-    // Outer dark hull occlusion cap around the vortex shell (visible ONLY from outside in AR so no stray bright blue blob!)
+    // Depth-only outer AR occluder (keeps hyperspace strictly visible OUT through canopy glass in WebXR AR!)
     const shroudGeo = buildParaboloidGeometry(-3.55, -24.1, 1.94, 3.22, 32, 16);
-    const shroudMat = new THREE.MeshBasicMaterial({
-      color: 0x050914,
-      side: THREE.BackSide, // outward facing since indices were inward!
-      colorWrite: false,    // depth-only AR occluder! Hides vortex from outside while staying invisible against real room!
-      depthWrite: true,
-    });
-    const arOccluder = new THREE.Mesh(shroudGeo, shroudMat);
+    const arOccluder = new THREE.Mesh(
+      shroudGeo,
+      new THREE.MeshBasicMaterial({ color: 0x050914, side: THREE.BackSide, colorWrite: false, depthWrite: true })
+    );
     arOccluder.renderOrder = -3;
     hyperGroup.add(arOccluder);
 
-    // 320 Instanced 3D Luminous Star-Streak Spears rushing straight past the canopy!
-    const STAR_COUNT = 320;
-    const spearGeo = new THREE.CylinderGeometry(0.002, 0.018, 1.0, 4, 1, false);
-    spearGeo.rotateX(Math.PI / 2); // align along Z axis!
+    // 360 Instanced 3D Streaking Star-Spears (adapts thickness & streak stretch between Photo & Anime!)
+    const STAR_COUNT = 360;
+    const spearGeo = new THREE.CylinderGeometry(0.002, 0.015, 1.0, 4, 1, false);
+    spearGeo.rotateX(Math.PI / 2);
     const spearMat = new THREE.MeshBasicMaterial({
       color: 0xffffff,
       transparent: true,
-      opacity: 0.94,
+      opacity: 0.92,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -728,44 +783,39 @@
 
     for (let i = 0; i < STAR_COUNT; i++) {
       const ang = Math.random() * Math.PI * 2;
-      // Keep radial distance strictly outside canopy glass cone!
-      // At z > -6.0 keep r >= 1.65; farther ahead (-20..-6.0) allow tight radial core streaks right past the nose!
-      const isCore = Math.random() < 0.42;
-      const radius = isCore
-        ? (0.16 + Math.random() * 1.45)
-        : (1.58 + Math.random() * 1.42);
-      const zMin = isCore ? -22.0 : -21.0;
+      const isCore = Math.random() < 0.44;
+      const radius = isCore ? (0.14 + Math.random() * 1.45) : (1.58 + Math.random() * 1.45);
+      const zMin = isCore ? -22.5 : -21.0;
       const zMax = isCore ? -6.15 : -3.85;
-      const speed = 13.0 + Math.random() * 20.0;
-      const baseLen = 1.6 + Math.random() * 3.8;
-      const thickness = 0.65 + Math.random() * 1.35;
+      const speed = 14.0 + Math.random() * 22.0;
+      const baseLen = 1.8 + Math.random() * 4.4;
+      const thickness = 0.55 + Math.random() * 1.25;
       starData.push({ ang, radius, z: THREE.MathUtils.lerp(zMin, zMax, Math.random()), zMin, zMax, speed, baseLen, thickness });
 
-      // Crisp anime palette: electric cyan, ice white, vivid azure
-      const pick = i % 5;
-      if (pick === 0) tmpColor.setHex(0xffffff);
-      else if (pick <= 2) tmpColor.setHex(0x7af0ff);
-      else tmpColor.setHex(0x309bff);
+      const pick = i % 6;
+      if (pick === 0 || pick === 1) tmpColor.setHex(0xf4fbff);
+      else if (pick <= 3) tmpColor.setHex(0x7beeff);
+      else if (pick === 4) tmpColor.setHex(0x3a9cff);
+      else tmpColor.setHex(0xb4d0ff);
       starMesh.setColorAt(i, tmpColor);
     }
     starMesh.instanceColor.needsUpdate = true;
 
     function updateStarSpears(dt, hyperFactor) {
-      const speedMult = 0.04 + hyperFactor * 1.05;
-      const lenMult = 0.04 + Math.pow(hyperFactor, 1.35) * 1.15;
+      const speedMult = 0.04 + hyperFactor * 1.08;
+      const photoMode = !animeEnabled;
+      const lenMult = (0.04 + Math.pow(hyperFactor, 1.35) * (photoMode ? 1.42 : 1.12));
+      const radMult = photoMode ? 0.62 : 1.08;
       for (let i = 0; i < STAR_COUNT; i++) {
         const s = starData[i];
         s.z += s.speed * speedMult * dt;
-        if (s.z > s.zMax) {
-          s.z = s.zMin + (s.z - s.zMax) % (s.zMax - s.zMin);
-        }
+        if (s.z > s.zMax) s.z = s.zMin + (s.z - s.zMax) % (s.zMax - s.zMin);
         const cx = Math.cos(s.ang) * s.radius;
-        const cy = 1.22 + Math.sin(s.ang) * s.radius;
-        // Clamp length so spear nose never clips through the cockpit canopy!
-        const maxSafeLen = Math.max(0.08, (s.zMax - s.z) * 1.75 + 0.35);
+        const cy = 1.15 + Math.sin(s.ang) * s.radius;
+        const maxSafeLen = Math.max(0.08, (s.zMax - s.z) * 1.8 + 0.35);
         const len = Math.min(maxSafeLen, s.baseLen * lenMult);
         tmpPos.set(cx, cy, s.z - len * 0.5);
-        tmpScale.set(s.thickness, s.thickness, len);
+        tmpScale.set(s.thickness * radMult, s.thickness * radMult, len);
         tmpMat.compose(tmpPos, tmpQuat, tmpScale);
         starMesh.setMatrixAt(i, tmpMat);
       }
@@ -773,19 +823,17 @@
     }
 
     // =========================================================================
-    // 5. 80s/90s OVA SCI-FI ANIME CEL-SHADING & INK OUTLINE ENGINE
+    // 5. DUAL VISUAL ENGINE: PHOTOREALISTIC PBR vs 80s/90s OVA ANIME CEL
     // =========================================================================
-    let animeEnabled = true;
-    const pbrMatMap = new Map();
+    let animeEnabled = (initialStyle === 'anime');
     const animeMatMap = new Map();
+    const photoMatMap = new Map();
     const inkLines = [];
     const ledAnimMats = [];
     const animeWorldInvUniform = { value: new THREE.Matrix4() };
     const animeHyperGlowUniform = { value: 1.0 };
 
-    // Curated 80s/90s Sci-Fi Anime 3-Band Palette (Shadow / Mid / Lit) per Blender MF_* Material!
     const ANIME_PALETTE = {
-      // Hallway warm ivory cushions vs cool cobalt-slate shadows
       MF_Corridor_Pad:    ['cel', '#586884', '#cfc8b8', '#f5f0e2', 0.28],
       MF_Corridor_Wall:   ['cel', '#3c4a64', '#9ea6b2', '#d7dce2', 0.25],
       MF_Corridor_Rib:    ['cel', '#2c3952', '#7e8b9d', '#bdc8d6', 0.34],
@@ -803,8 +851,6 @@
       MF_Seat_Cushion:    ['cel', '#463338', '#ad835a', '#e3bd8a', 0.38],
       MF_Seat_Trim:       ['cel', '#111726', '#2c374b', '#5d6e87', 0.42],
       MF_Hazard_Yellow:   ['cel', '#6e4312', '#d89824', '#ffd85c', 0.25],
-
-      // Self-lit retro sci-fi anime lights, LEDs & vector CRT scopes!
       MF_Light_Warm:      ['emissive', '#fff4dc', 1.0],
       MF_Light_Cool:      ['emissive', '#d6f5ff', 1.0],
       MF_LED_Red:         ['led', '#ff3b30', 1.7],
@@ -817,103 +863,107 @@
       MF_Canopy_Glass:    ['glass', '#66e2ff'],
     };
 
+    // Upgrade imported Blender PBR material for Cinema Photoreal WebGL (IBL intensity, crisp anisotropy, physical glass!)
+    function refinePhotoMaterial(m) {
+      const name = m.name || '';
+      if (name === 'MF_Canopy_Glass') {
+        return new THREE.MeshPhysicalMaterial({
+          name: 'MF_Canopy_Glass_Photo',
+          color: new THREE.Color(0x9be2ff),
+          roughness: 0.05,
+          metalness: 0.06,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.08,
+          reflectivity: 0.95,
+          envMapIntensity: 2.3,
+          transparent: true,
+          opacity: 0.13,
+          depthWrite: false,
+          side: THREE.DoubleSide,
+        });
+      }
+
+      // Max anisotropic texture filtering for razor-sharp weathered metal, leather & floor grates at glancing angles!
+      const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap'].forEach((k) => {
+        if (m[k]) {
+          m[k].anisotropy = maxAniso;
+          m[k].needsUpdate = true;
+        }
+      });
+
+      if (name === 'MF_Chrome_Steel') {
+        m.envMapIntensity = 1.65;
+        m.roughness = Math.min(m.roughness, 0.35);
+      } else if (name === 'MF_Floor_Grate' || name === 'MF_Floor_Deck' || name === 'MF_Canopy_Frame' || name === 'MF_Dark_Metal') {
+        m.envMapIntensity = 1.35;
+      } else if (name.startsWith('MF_LED_')) {
+        m.emissiveIntensity = 1.85;
+        m.envMapIntensity = 0.6;
+        m.userData = { baseEmissive: m.emissive.clone(), pulseSpeed: 1.2 + Math.random() * 1.4, phase: Math.random() * 6.28, isPBR: true };
+        ledAnimMats.push(m);
+      } else if (name.startsWith('MF_Screen_')) {
+        m.emissiveIntensity = 1.65;
+        m.roughness = 0.08;
+        m.envMapIntensity = 1.4;
+      } else if (name.startsWith('MF_Light_')) {
+        m.emissiveIntensity = 1.75;
+      } else if (name === 'MF_Seat_Cushion' || name === 'MF_Corridor_Pad') {
+        m.envMapIntensity = 0.85;
+      } else {
+        m.envMapIntensity = 1.05;
+      }
+      return m;
+    }
+
     function createAnimeMaterial(origMat) {
       const name = origMat.name || '';
       const spec = ANIME_PALETTE[name];
-
-      if (!spec) {
-        return origMat.clone();
-      }
+      if (!spec) return origMat.clone();
       const kind = spec[0];
 
-      if (kind === 'emissive') {
-        return new THREE.MeshBasicMaterial({ color: new THREE.Color(spec[1]) });
-      }
+      if (kind === 'emissive') return new THREE.MeshBasicMaterial({ color: new THREE.Color(spec[1]) });
 
       if (kind === 'led') {
         const mat = new THREE.MeshBasicMaterial({ color: new THREE.Color(spec[1]) });
-        mat.userData = { baseColor: new THREE.Color(spec[1]), pulseSpeed: spec[2], phase: Math.random() * 6.28 };
+        mat.userData = { baseColor: new THREE.Color(spec[1]), pulseSpeed: spec[2], phase: Math.random() * 6.28, isPBR: false };
         ledAnimMats.push(mat);
         return mat;
       }
 
       if (kind === 'screen') {
-        const mat = new THREE.ShaderMaterial({
-          uniforms: {
-            uTime: hyperUniforms.uTime,
-            uBase: { value: new THREE.Color(spec[1]) },
-            uHi:   { value: new THREE.Color(spec[2]) },
-          },
-          vertexShader: /* glsl */`
-            varying vec3 vLocal;
-            void main() {
-              vLocal = position;
-              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-            }
-          `,
-          fragmentShader: /* glsl */`
-            uniform float uTime;
-            uniform vec3 uBase;
-            uniform vec3 uHi;
-            varying vec3 vLocal;
-            void main() {
-              // Subtle anime CRT scanlines + moving sweep glint!
+        return new THREE.ShaderMaterial({
+          uniforms: { uTime: hyperUniforms.uTime, uBase: { value: new THREE.Color(spec[1]) }, uHi: { value: new THREE.Color(spec[2]) } },
+          vertexShader: `varying vec3 vLocal; void main(){ vLocal = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+          fragmentShader: `
+            uniform float uTime; uniform vec3 uBase; uniform vec3 uHi; varying vec3 vLocal;
+            void main(){
               float scan = 0.88 + 0.12 * sin(vLocal.y * 190.0 + uTime * 3.0);
               float sweep = smoothstep(0.92, 1.0, sin((vLocal.x + vLocal.y) * 9.0 - uTime * 2.2));
-              vec3 c = mix(uBase, uHi, 0.35 + sweep * 0.55) * scan;
-              gl_FragColor = vec4(c, 1.0);
-            }
-          `,
+              gl_FragColor = vec4(mix(uBase, uHi, 0.35 + sweep * 0.55) * scan, 1.0);
+            }`,
         });
-        return mat;
       }
 
       if (kind === 'glass') {
         return new THREE.ShaderMaterial({
-          transparent: true,
-          depthWrite: false,
-          side: THREE.DoubleSide,
-          uniforms: {
-            uTime: hyperUniforms.uTime,
-            uHyper: animeHyperGlowUniform,
-            uTint: { value: new THREE.Color(spec[1]) },
-          },
-          vertexShader: /* glsl */`
-            varying vec3 vNormalV;
-            varying vec3 vPosL;
-            void main() {
-              vPosL = position;
-              vNormalV = normalize(normalMatrix * normal);
-              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-            }
-          `,
-          fragmentShader: /* glsl */`
-            uniform float uTime;
-            uniform float uHyper;
-            uniform vec3 uTint;
-            varying vec3 vNormalV;
-            varying vec3 vPosL;
-            void main() {
-              // Crisp anime diagonal window glint streaks + edge fresnel!
+          transparent: true, depthWrite: false, side: THREE.DoubleSide,
+          uniforms: { uTime: hyperUniforms.uTime, uHyper: animeHyperGlowUniform, uTint: { value: new THREE.Color(spec[1]) } },
+          vertexShader: `varying vec3 vNormalV; varying vec3 vPosL; void main(){ vPosL = position; vNormalV = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+          fragmentShader: `
+            uniform float uTime; uniform float uHyper; uniform vec3 uTint; varying vec3 vNormalV; varying vec3 vPosL;
+            void main(){
               float diag = vPosL.x * 1.45 + vPosL.y * 2.15 + vPosL.z * 0.5;
               float band1 = smoothstep(0.92, 0.96, sin(diag * 4.5 + uTime * 0.45));
               float band2 = smoothstep(0.965, 0.99, sin(diag * 11.0 - 0.8));
               float fresnel = pow(1.0 - abs(vNormalV.z), 2.5);
               float alpha = 0.045 + fresnel * 0.12 + (band1 * 0.08 + band2 * 0.10) * (0.4 + 0.6 * uHyper);
-              vec3 col = mix(uTint, vec3(0.92, 0.99, 1.0), band1 * 0.7 + band2 * 0.9);
-              gl_FragColor = vec4(col, alpha);
-            }
-          `,
+              gl_FragColor = vec4(mix(uTint, vec3(0.92, 0.99, 1.0), band1 * 0.7 + band2 * 0.9), alpha);
+            }`,
         });
       }
 
-      // Stepped 3-Band Sci-Fi Anime Cel Shader on MeshLambertMaterial (100% WebXR stereo compatible!)
-      const mat = new THREE.MeshLambertMaterial({
-        color: 0xffffff,
-        polygonOffset: true,
-        polygonOffsetFactor: 1,
-        polygonOffsetUnits: 1,
-      });
+      const mat = new THREE.MeshLambertMaterial({ color: 0xffffff, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
       mat.customProgramCacheKey = () => `falcon_anime_cel_${name}`;
       mat.onBeforeCompile = (shader) => {
         shader.uniforms.uWorldInv = animeWorldInvUniform;
@@ -922,134 +972,107 @@
         shader.uniforms.uColMid    = { value: new THREE.Color(spec[2]) };
         shader.uniforms.uColLit    = { value: new THREE.Color(spec[3]) };
         shader.uniforms.uRimWeight = { value: spec[4] };
-
         shader.vertexShader = shader.vertexShader
-          .replace('#include <common>', `
-            #include <common>
-            uniform mat4 uWorldInv;
-            varying vec3 vModelPos;
-            varying vec3 vModelNorm;
-          `)
-          .replace('#include <project_vertex>', `
-            #include <project_vertex>
-            vec4 mfWp = modelMatrix * vec4(transformed, 1.0);
-            vModelPos = (uWorldInv * mfWp).xyz;
-            vModelNorm = normalize(mat3(uWorldInv) * mat3(modelMatrix) * objectNormal);
-          `);
-
+          .replace('#include <common>', `#include <common>\nuniform mat4 uWorldInv;\nvarying vec3 vModelPos;\nvarying vec3 vModelNorm;`)
+          .replace('#include <project_vertex>', `#include <project_vertex>\nvec4 mfWp = modelMatrix * vec4(transformed, 1.0);\nvModelPos = (uWorldInv * mfWp).xyz;\nvModelNorm = normalize(mat3(uWorldInv) * mat3(modelMatrix) * objectNormal);`);
         shader.fragmentShader = shader.fragmentShader
-          .replace('#include <common>', `
-            #include <common>
-            uniform float uHyperGlow;
-            uniform vec3 uColShadow;
-            uniform vec3 uColMid;
-            uniform vec3 uColLit;
-            uniform float uRimWeight;
-            varying vec3 vModelPos;
-            varying vec3 vModelNorm;
-          `)
+          .replace('#include <common>', `#include <common>\nuniform float uHyperGlow;\nuniform vec3 uColShadow;\nuniform vec3 uColMid;\nuniform vec3 uColLit;\nuniform float uRimWeight;\nvarying vec3 vModelPos;\nvarying vec3 vModelNorm;`)
           .replace('#include <opaque_fragment>', `
-            // Measure incoming lighting energy from our Three.js warm hallway + cyan canopy lights!
             float lum = dot(reflectedLight.directDiffuse + reflectedLight.indirectDiffuse * 0.55, vec3(0.28, 0.54, 0.18));
             float b1 = smoothstep(0.20, 0.25, lum);
             float b2 = smoothstep(0.62, 0.68, lum);
             vec3 cel = mix(uColShadow, uColMid, b1);
             cel = mix(cel, uColLit, b2);
-
-            // Signature Anime Hyperspace Cyan Rim Bounce streaming from canopy (-Z) back down the hallway!
             float zProximity = smoothstep(1.2, -4.6, vModelPos.z);
             float facingCanopy = clamp(dot(normalize(vModelNorm), vec3(0.0, 0.22, -0.97)), 0.0, 1.0);
             float rimStep = smoothstep(0.32, 0.42, facingCanopy) * zProximity * uRimWeight * uHyperGlow;
             cel = mix(cel, vec3(0.45, 0.92, 1.0), rimStep * 0.52);
-
-            // Warm ivory corridor glow tint near hallway overhead light boxes (z > -1.8)
             float hallZone = smoothstep(-2.1, -0.4, vModelPos.z);
             cel *= mix(vec3(0.95, 0.99, 1.04), vec3(1.03, 1.00, 0.94), hallZone);
-
             gl_FragColor = vec4(cel, diffuseColor.a);
           `);
       };
       return mat;
     }
 
-    const inkMat = new THREE.LineBasicMaterial({
-      color: 0x070d1e,
-      transparent: true,
-      opacity: 0.78,
-    });
+    const inkMat = new THREE.LineBasicMaterial({ color: 0x070d1e, transparent: true, opacity: 0.78 });
 
-    function setAnimeMode(enabled) {
-      animeEnabled = enabled;
-      hyperUniforms.uAnime.value = enabled ? 1.0 : 0.0;
-      btnAnime.classList.toggle('active', enabled);
-      btnARAnime.classList.toggle('active', enabled);
+    function setVisualStyle(style) {
+      animeEnabled = (style === 'anime');
+      hyperUniforms.uAnime.value = animeEnabled ? 1.0 : 0.0;
+      scene.environment = animeEnabled ? null : photoEnvMap;
+      renderer.toneMappingExposure = animeEnabled ? 1.06 : 1.18;
+      hemiLight.intensity = animeEnabled ? 0.90 : 0.52;
+      hyperDirLight.castShadow = !animeEnabled;
+      hallWarm1.castShadow = !animeEnabled;
+
+      btnStylePhoto.classList.toggle('active', !animeEnabled);
+      btnStyleAnime.classList.toggle('active', animeEnabled);
+      btnARPhoto.classList.toggle('active', !animeEnabled);
+      btnARAnime.classList.toggle('active', animeEnabled);
 
       if (falconModel) {
         falconModel.traverse((obj) => {
-          if (!obj.isMesh || !obj.userData.origMat) return;
-          obj.material = enabled ? obj.userData.animeMat : obj.userData.origMat;
+          if (!obj.isMesh || !obj.userData.photoMat) return;
+          obj.material = animeEnabled ? obj.userData.animeMat : obj.userData.photoMat;
         });
       }
-      for (const line of inkLines) line.visible = enabled;
+      for (const line of inkLines) line.visible = animeEnabled;
     }
 
     // =========================================================================
-    // 6. LOAD 1:1 BLENDER MILLENNIUM FALCON GLB
+    // 6. LOAD TEXTURED 1:1 BLENDER MILLENNIUM FALCON GLB
     // =========================================================================
     let falconModel = null;
     const loader = new GLTFLoader();
 
     loader.load(
-      './assets/falcon_cockpit.glb',
+      './assets/falcon_cockpit.glb?v=2',
       (gltf) => {
         falconModel = gltf.scene;
-        const SKIP_INK_NAMES = /LED|Light|Glass|Screen|Keypad/i;
+        const SKIP_INK_NAMES = /LED|Light|Glass|Screen|Keypad|Display/i;
 
         falconModel.traverse((obj) => {
           if (!obj.isMesh) return;
+          const isGlass = /Glass/i.test(obj.name);
+          obj.castShadow = !isGlass;
+          obj.receiveShadow = !isGlass;
 
-          // Handle single or multi-material meshes cleanly
-          const mapOne = (m) => {
+          const mapPhoto = (m) => {
             if (!m) return m;
-            if (!animeMatMap.has(m.name)) {
-              animeMatMap.set(m.name, createAnimeMaterial(m));
-            }
-            // Refine glass transparency in Film PBR mode too
-            if (m.name === 'MF_Canopy_Glass') {
-              m.transparent = true;
-              m.opacity = 0.14;
-              m.depthWrite = false;
-              m.roughness = 0.08;
-            }
+            if (!photoMatMap.has(m.name)) photoMatMap.set(m.name, refinePhotoMaterial(m));
+            return photoMatMap.get(m.name);
+          };
+          const mapAnime = (m) => {
+            if (!m) return m;
+            if (!animeMatMap.has(m.name)) animeMatMap.set(m.name, createAnimeMaterial(m));
             return animeMatMap.get(m.name);
           };
 
-          obj.userData.origMat = obj.material;
-          obj.userData.animeMat = Array.isArray(obj.material)
-            ? obj.material.map(mapOne)
-            : mapOne(obj.material);
+          obj.userData.photoMat = Array.isArray(obj.material) ? obj.material.map(mapPhoto) : mapPhoto(obj.material);
+          obj.userData.animeMat = Array.isArray(obj.material) ? obj.material.map(mapAnime) : mapAnime(obj.material);
+          obj.material = animeEnabled ? obj.userData.animeMat : obj.userData.photoMat;
 
-          obj.material = animeEnabled ? obj.userData.animeMat : obj.userData.origMat;
-
-          // Crisp architectural anime ink outlines (EdgesGeometry @ 26 deg crease threshold!)
           if (!SKIP_INK_NAMES.test(obj.name)) {
             const edges = new THREE.EdgesGeometry(obj.geometry, 26);
             const lines = new THREE.LineSegments(edges, inkMat);
             lines.renderOrder = 1;
+            lines.visible = animeEnabled;
             obj.add(lines);
             inkLines.push(lines);
           }
         });
 
         worldRoot.add(falconModel);
+        setVisualStyle(animeEnabled ? 'anime' : 'photo');
         loaderFill.style.width = '100%';
-        setTimeout(() => loaderEl.classList.add('hidden'), 260);
+        requestAnimationFrame(() => {
+          loaderEl.classList.add('hidden');
+          setTimeout(() => { loaderEl.style.display = 'none'; }, 480);
+        });
       },
       (xhr) => {
-        if (xhr.total > 0) {
-          const pct = Math.min(95, Math.round((xhr.loaded / xhr.total) * 90) + 8);
-          loaderFill.style.width = pct + '%';
-        }
+        if (xhr.total > 0) loaderFill.style.width = Math.min(95, Math.round((xhr.loaded / xhr.total) * 90) + 8) + '%';
       },
       (err) => {
         console.error('Failed loading Falcon GLB:', err);
@@ -1058,19 +1081,17 @@
     );
 
     // =========================================================================
-    // 7. INTERACTIVE JUMP-TO-LIGHTSPEED SEQUENCE
+    // 7. JUMP-TO-LIGHTSPEED SEQUENCE
     // =========================================================================
-    let jumpState = 'cruise'; // 'cruise' | 'dropping' | 'space' | 'jumping'
+    let jumpState = 'cruise';
     let jumpTimer = 0.0;
     let cameraShake = 0.0;
 
     function triggerHyperspaceJump() {
       if (jumpState === 'cruise') {
-        jumpState = 'dropping';
-        jumpTimer = 0.0;
+        jumpState = 'dropping'; jumpTimer = 0.0;
       } else if (jumpState === 'space') {
-        jumpState = 'jumping';
-        jumpTimer = 0.0;
+        jumpState = 'jumping'; jumpTimer = 0.0;
       }
       playJumpSweep(jumpState === 'dropping' ? 'drop' : 'jump');
     }
@@ -1081,20 +1102,12 @@
         const t = Math.min(1.0, jumpTimer / 0.85);
         hyperUniforms.uHyperFactor.value = 1.0 - t * t;
         hyperUniforms.uFlash.value = Math.sin(t * Math.PI) * 0.25;
-        if (t >= 1.0) {
-          jumpState = 'space';
-          jumpTimer = 0.0;
-        }
+        if (t >= 1.0) { jumpState = 'space'; jumpTimer = 0.0; }
       } else if (jumpState === 'space') {
         jumpTimer += dt;
         hyperUniforms.uHyperFactor.value = 0.0;
         hyperUniforms.uFlash.value = 0.0;
-        // Automatically re-engage hyperdrive after a dramatic 1.3s deep-space pause!
-        if (jumpTimer >= 1.35) {
-          jumpState = 'jumping';
-          jumpTimer = 0.0;
-          playJumpSweep('jump');
-        }
+        if (jumpTimer >= 1.35) { jumpState = 'jumping'; jumpTimer = 0.0; playJumpSweep('jump'); }
       } else if (jumpState === 'jumping') {
         jumpTimer += dt;
         const t = Math.min(1.0, jumpTimer / 0.72);
@@ -1102,14 +1115,9 @@
         hyperUniforms.uHyperFactor.value = ease;
         const flash = Math.exp(-Math.pow((t - 0.35) * 4.5, 2.0));
         hyperUniforms.uFlash.value = flash * 0.9;
-        jumpFlash.style.opacity = (flash * 0.55).toFixed(3);
+        jumpFlash.style.opacity = (flash * 0.52).toFixed(3);
         cameraShake = flash * 0.018;
-        if (t >= 1.0) {
-          jumpState = 'cruise';
-          jumpFlash.style.opacity = '0';
-          hyperUniforms.uFlash.value = 0.0;
-          cameraShake = 0.0;
-        }
+        if (t >= 1.0) { jumpState = 'cruise'; jumpFlash.style.opacity = '0'; hyperUniforms.uFlash.value = 0.0; cameraShake = 0.0; }
       } else {
         hyperUniforms.uHyperFactor.value = 1.0;
         hyperUniforms.uFlash.value = 0.0;
@@ -1119,12 +1127,13 @@
       const hf = hyperUniforms.uHyperFactor.value;
       animeHyperGlowUniform.value = 0.25 + 0.75 * hf;
       const pulse = 0.92 + 0.08 * Math.sin(hyperUniforms.uTime.value * 5.2);
-      hyperDirLight.intensity = (0.35 + 2.15 * hf) * pulse;
-      hyperNoseLight.intensity = (0.60 + 4.80 * hf) * pulse;
+      const photoBoost = animeEnabled ? 1.0 : 1.35;
+      hyperDirLight.intensity = (0.35 + 2.35 * hf) * pulse * photoBoost;
+      hyperNoseLight.intensity = (0.60 + 5.60 * hf) * pulse * photoBoost;
     }
 
     // =========================================================================
-    // 8. SIMPLE DESKTOP + MOBILE WALK & LOOK CONTROLS (WITH BLUEPRINT COLLISION)
+    // 8. SIMPLE DESKTOP + MOBILE CONTROLS (WITH BLUEPRINT COLLISION)
     // =========================================================================
     const keys = { w: false, a: false, s: false, d: false };
     let joyX = 0.0, joyY = 0.0;
@@ -1137,12 +1146,7 @@
     }
     setTimeout(() => hintPill.classList.add('faded'), 5500);
 
-    // Clamp player position smoothly inside the real 1:1 Falcon blueprint corridor + cockpit aisle!
     function clampToFalconInterior(pos) {
-      // Three.js Z = -Blender Y:
-      //   Cockpit aisle: z in [-3.58, -1.85], x in [-0.36, +0.36]
-      //   Straight hallway: z in [-1.85, +0.58], x in [-0.54, +0.54]
-      //   Angled 60-deg back corridor arm (pivot at (0, +0.45), arm heading (-0.866, +0.500) in Three.js X/Z!):
       if (pos.z <= -1.85) {
         pos.z = Math.max(-3.58, pos.z);
         pos.x = THREE.MathUtils.clamp(pos.x, -0.36, 0.36);
@@ -1150,15 +1154,12 @@
         pos.x = THREE.MathUtils.clamp(pos.x, -0.56, 0.54);
         pos.z = Math.min(0.68, pos.z);
       } else {
-        // Project into angled 60-deg arm local coords (origin (0, 0.45), axis = (-0.866, +0.500))
         const dx = pos.x;
         const dz = pos.z - 0.45;
         const ax = -0.866025, az = 0.5;
         const rx =  0.5,      rz = 0.866025;
-        let along = dx * ax + dz * az;
-        let side  = dx * rx + dz * rz;
-        along = THREE.MathUtils.clamp(along, 0.0, 2.35);
-        side  = THREE.MathUtils.clamp(side, -0.52, 0.52);
+        let along = THREE.MathUtils.clamp(dx * ax + dz * az, 0.0, 2.35);
+        let side  = THREE.MathUtils.clamp(dx * rx + dz * rz, -0.52, 0.52);
         pos.x = along * ax + side * rx;
         pos.z = 0.45 + along * az + side * rz;
       }
@@ -1166,37 +1167,25 @@
       return pos;
     }
 
-    // Pointer Drag to Look (works identically with Mouse AND 1-Finger Mobile Touch!)
-    let lookPointerId = null;
-    let lastX = 0, lastY = 0;
-
+    let lookPointerId = null, lastX = 0, lastY = 0;
     renderer.domElement.addEventListener('pointerdown', (e) => {
       if (renderer.xr.isPresenting || lookPointerId !== null) return;
-      lookPointerId = e.pointerId;
-      lastX = e.clientX;
-      lastY = e.clientY;
+      lookPointerId = e.pointerId; lastX = e.clientX; lastY = e.clientY;
       renderer.domElement.setPointerCapture(e.pointerId);
       markInteracted();
     });
-
     renderer.domElement.addEventListener('pointermove', (e) => {
       if (e.pointerId !== lookPointerId || renderer.xr.isPresenting) return;
-      const dx = e.clientX - lastX;
-      const dy = e.clientY - lastY;
-      lastX = e.clientX;
-      lastY = e.clientY;
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
       const sens = isTouch ? 0.0046 : 0.0034;
-      camState.targetYaw   -= dx * sens;
-      camState.targetPitch  = THREE.MathUtils.clamp(camState.targetPitch - dy * sens, -1.12, 1.12);
+      camState.targetYaw  -= dx * sens;
+      camState.targetPitch = THREE.MathUtils.clamp(camState.targetPitch - dy * sens, -1.12, 1.12);
     });
-
-    function endLook(e) {
-      if (e.pointerId === lookPointerId) lookPointerId = null;
-    }
+    const endLook = (e) => { if (e.pointerId === lookPointerId) lookPointerId = null; };
     renderer.domElement.addEventListener('pointerup', endLook);
     renderer.domElement.addEventListener('pointercancel', endLook);
 
-    // Mouse Wheel gentle step forward/backward along sightline
     renderer.domElement.addEventListener('wheel', (e) => {
       if (renderer.xr.isPresenting) return;
       markInteracted();
@@ -1207,7 +1196,6 @@
       clampToFalconInterior(camState.targetPos);
     }, { passive: true });
 
-    // Keyboard WASD / Arrow Keys
     window.addEventListener('keydown', (e) => {
       if (renderer.xr.isPresenting) return;
       const k = e.key.toLowerCase();
@@ -1218,7 +1206,7 @@
       if (k === '1') glideTo('hallway');
       if (k === '2') glideTo('cockpit');
       if (k === ' ') { e.preventDefault(); triggerHyperspaceJump(); }
-      if (k === 'v') setAnimeMode(!animeEnabled);
+      if (k === 'v') setVisualStyle(animeEnabled ? 'photo' : 'anime');
     });
     window.addEventListener('keyup', (e) => {
       const k = e.key.toLowerCase();
@@ -1228,51 +1216,29 @@
       if (k === 'd' || k === 'arrowright') keys.d = false;
     });
 
-    // Touch Thumb Joystick (Mobile walk)
     const touchPad = document.getElementById('touch-pad');
     const touchKnob = document.getElementById('touch-knob');
     let joyPointerId = null;
     const JOY_MAX = 28;
-
-    function updateJoy(clientX, clientY) {
+    function updateJoy(cx, cy) {
       const rect = touchPad.getBoundingClientRect();
-      const cx = rect.left + rect.width * 0.5;
-      const cy = rect.top + rect.height * 0.5;
-      let dx = clientX - cx;
-      let dy = clientY - cy;
+      let dx = cx - (rect.left + rect.width * 0.5);
+      let dy = cy - (rect.top + rect.height * 0.5);
       const dist = Math.hypot(dx, dy);
-      if (dist > JOY_MAX) {
-        dx = (dx / dist) * JOY_MAX;
-        dy = (dy / dist) * JOY_MAX;
-      }
+      if (dist > JOY_MAX) { dx = (dx / dist) * JOY_MAX; dy = (dy / dist) * JOY_MAX; }
       touchKnob.style.transform = `translate(${dx}px, ${dy}px)`;
-      joyX = dx / JOY_MAX;
-      joyY = -dy / JOY_MAX; // up = forward (+1)
+      joyX = dx / JOY_MAX; joyY = -dy / JOY_MAX;
       if (Math.abs(joyX) > 0.08 || Math.abs(joyY) > 0.08) camState.gliding = false;
     }
-
     touchPad.addEventListener('pointerdown', (e) => {
-      e.stopPropagation();
-      joyPointerId = e.pointerId;
-      touchPad.setPointerCapture(e.pointerId);
-      updateJoy(e.clientX, e.clientY);
-      markInteracted();
+      e.stopPropagation(); joyPointerId = e.pointerId; touchPad.setPointerCapture(e.pointerId);
+      updateJoy(e.clientX, e.clientY); markInteracted();
     });
-    touchPad.addEventListener('pointermove', (e) => {
-      if (e.pointerId !== joyPointerId) return;
-      e.stopPropagation();
-      updateJoy(e.clientX, e.clientY);
-    });
-    function resetJoy(e) {
-      if (e.pointerId !== joyPointerId) return;
-      joyPointerId = null;
-      joyX = 0; joyY = 0;
-      touchKnob.style.transform = 'translate(0px, 0px)';
-    }
+    touchPad.addEventListener('pointermove', (e) => { if (e.pointerId === joyPointerId) { e.stopPropagation(); updateJoy(e.clientX, e.clientY); } });
+    const resetJoy = (e) => { if (e.pointerId === joyPointerId) { joyPointerId = null; joyX = 0; joyY = 0; touchKnob.style.transform = 'translate(0px, 0px)'; } };
     touchPad.addEventListener('pointerup', resetJoy);
     touchPad.addEventListener('pointercancel', resetJoy);
 
-    // Smooth Viewpoint Glide (Hallway <-> Cockpit)
     function glideTo(which) {
       const preset = which === 'cockpit' ? VIEW_COCKPIT : VIEW_HALLWAY;
       camState.targetPos.copy(preset.pos);
@@ -1286,43 +1252,29 @@
 
     btnHallway.addEventListener('click', () => glideTo('hallway'));
     btnCockpit.addEventListener('click', () => glideTo('cockpit'));
+    btnStylePhoto.addEventListener('click', () => setVisualStyle('photo'));
+    btnStyleAnime.addEventListener('click', () => setVisualStyle('anime'));
+    btnARPhoto.addEventListener('click', () => setVisualStyle('photo'));
+    btnARAnime.addEventListener('click', () => setVisualStyle('anime'));
     btnJump.addEventListener('click', triggerHyperspaceJump);
     btnARJump.addEventListener('click', triggerHyperspaceJump);
-    btnAnime.addEventListener('click', () => setAnimeMode(!animeEnabled));
-    btnARAnime.addEventListener('click', () => setAnimeMode(!animeEnabled));
 
     // =========================================================================
-    // 9. TRUE 1:1 AR LAUNCHER (WEBXR IMMERSIVE-AR + iOS QUICK LOOK + ANDROID SV)
+    // 9. TRUE 1:1 AR LAUNCHER (WEBXR + iOS QUICK LOOK + ANDROID SCENE VIEWER)
     // =========================================================================
-    let webXRSupported = false;
-    let activeXRSession = null;
-    let pendingARAnchor = false;
+    let webXRSupported = false, activeXRSession = null, pendingARAnchor = false;
 
     async function detectARCapability() {
       if (navigator.xr && typeof navigator.xr.isSessionSupported === 'function') {
-        try {
-          webXRSupported = await navigator.xr.isSessionSupported('immersive-ar');
-        } catch {
-          webXRSupported = false;
-        }
+        try { webXRSupported = await navigator.xr.isSessionSupported('immersive-ar'); } catch { webXRSupported = false; }
       }
-      if (webXRSupported) {
-        btnARLabel.textContent = 'Enter 1:1 AR';
-      } else if (isIOS) {
-        btnARLabel.textContent = '1:1 AR';
-      } else if (isAndroid) {
-        btnARLabel.textContent = '1:1 AR';
-      } else {
-        btnARLabel.textContent = 'Phone AR';
-      }
+      if (webXRSupported) btnARLabel.textContent = 'Enter 1:1 AR';
+      else if (isIOS || isAndroid) btnARLabel.textContent = '1:1 AR';
+      else btnARLabel.textContent = 'Phone AR';
     }
     detectARCapability();
 
-    // Anchor 1:1 Falcon Hallway around the user's current real-world XR pose (standing at z = +0.34, facing -Z!)
-    const _xrPos = new THREE.Vector3();
-    const _xrQuat = new THREE.Quaternion();
-    const _xrFwd = new THREE.Vector3();
-
+    const _xrPos = new THREE.Vector3(), _xrQuat = new THREE.Quaternion(), _xrFwd = new THREE.Vector3();
     function anchorWorldToUserXR() {
       const xrCam = renderer.xr.getCamera();
       xrCam.getWorldPosition(_xrPos);
@@ -1331,12 +1283,8 @@
       _xrFwd.y = 0;
       if (_xrFwd.lengthSq() < 1e-4) _xrFwd.set(0, 0, -1);
       _xrFwd.normalize();
-
-      // Rotate worldRoot around Y so Falcon forward (-Z) aligns with user's physical facing direction!
       const yaw = Math.atan2(-_xrFwd.x, -_xrFwd.z);
       worldRoot.rotation.set(0, yaw, 0);
-
-      // Position worldRoot so the user's current feet (x, 0, z) stand at local hallway (0, 0, +0.34)!
       const localSpawn = new THREE.Vector3(0, 0, 0.34).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
       worldRoot.position.set(_xrPos.x - localSpawn.x, 0.0, _xrPos.z - localSpawn.z);
       worldRoot.updateMatrixWorld(true);
@@ -1344,80 +1292,57 @@
 
     async function startWebXRAR() {
       try {
-        const sessionInit = {
+        const session = await navigator.xr.requestSession('immersive-ar', {
           requiredFeatures: ['local-floor'],
           optionalFeatures: ['dom-overlay', 'bounded-floor'],
           domOverlay: { root: document.getElementById('ui') },
-        };
-        const session = await navigator.xr.requestSession('immersive-ar', sessionInit);
+        });
         activeXRSession = session;
         renderer.xr.setReferenceSpaceType('local-floor');
         await renderer.xr.setSession(session);
-
         document.body.classList.add('ar-active');
         scene.background = null;
         renderer.setClearAlpha(0);
         pendingARAnchor = true;
-
         session.addEventListener('end', () => {
-          activeXRSession = null;
-          pendingARAnchor = false;
+          activeXRSession = null; pendingARAnchor = false;
           document.body.classList.remove('ar-active');
-          worldRoot.position.set(0, 0, 0);
-          worldRoot.rotation.set(0, 0, 0);
+          worldRoot.position.set(0, 0, 0); worldRoot.rotation.set(0, 0, 0);
           worldRoot.updateMatrixWorld(true);
           scene.background = SPACE_BG;
           renderer.setClearAlpha(1);
         });
       } catch (err) {
         console.warn('WebXR AR launch failed, falling back:', err);
-        if (isAndroid) {
-          launchAndroidSceneViewer();
-        } else {
-          arModal.classList.add('open');
-        }
+        if (isAndroid) launchAndroidSceneViewer();
+        else arModal.classList.add('open');
       }
     }
 
     function launchAndroidSceneViewer() {
-      const glbAbs = new URL('./assets/falcon_cockpit_ar.glb', window.location.href).href;
-      const intent = `intent://arvr.google.com/scene-viewer/1.0?file=${encodeURIComponent(glbAbs)}&mode=ar_preferred&resizable=false&title=${encodeURIComponent('Millennium Falcon 1:1 Hyperspace')}#Intent;scheme=https;package=com.google.ar.core;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(window.location.href)};end;`;
-      window.location.href = intent;
+      const glbAbs = new URL('./assets/falcon_cockpit_ar.glb?v=2', window.location.href).href;
+      window.location.href = `intent://arvr.google.com/scene-viewer/1.0?file=${encodeURIComponent(glbAbs)}&mode=ar_preferred&resizable=false&title=${encodeURIComponent('Millennium Falcon 1:1 Hyperspace')}#Intent;scheme=https;package=com.google.ar.core;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(window.location.href)};end;`;
     }
 
     btnAR.addEventListener('click', () => {
-      if (webXRSupported) {
-        startWebXRAR();
-      } else if (isIOS) {
-        iosQuickLook.click();
-      } else if (isAndroid) {
-        launchAndroidSceneViewer();
-      } else {
-        arModal.classList.add('open');
-      }
+      if (webXRSupported) startWebXRAR();
+      else if (isIOS) iosQuickLook.click();
+      else if (isAndroid) launchAndroidSceneViewer();
+      else arModal.classList.add('open');
     });
-
     btnARRecenter.addEventListener('click', () => { pendingARAnchor = true; });
     btnARExit.addEventListener('click', () => { if (activeXRSession) activeXRSession.end(); });
     btnCloseModal.addEventListener('click', () => arModal.classList.remove('open'));
     arModal.addEventListener('click', (e) => { if (e.target === arModal) arModal.classList.remove('open'); });
     btnCopyUrl.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        btnCopyUrl.textContent = 'Copied!';
-        setTimeout(() => { btnCopyUrl.textContent = 'Copy Link'; }, 1600);
-      } catch {
-        btnCopyUrl.textContent = window.location.href;
-      }
+      try { await navigator.clipboard.writeText(window.location.href); btnCopyUrl.textContent = 'Copied!'; setTimeout(() => { btnCopyUrl.textContent = 'Copy Link'; }, 1600); }
+      catch { btnCopyUrl.textContent = window.location.href; }
     });
 
     // =========================================================================
-    // 10. OPTIONAL PROCEDURAL WEB AUDIO CORELLIAN HYPERDRIVE HUM (MUTED DEFAULT)
+    // 10. OPTIONAL PROCEDURAL WEB AUDIO HYPERDRIVE HUM
     // =========================================================================
-    let audioCtx = null;
-    let audioGain = null;
-    let audioOn = false;
-
+    let audioCtx = null, audioGain = null, audioOn = false;
     function initAudio() {
       if (audioCtx) return;
       const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -1427,65 +1352,41 @@
       audioGain.gain.value = 0.0;
       audioGain.connect(audioCtx.destination);
 
-      // Deep warm Corellian hyperdrive chord (55 Hz + 82.4 Hz + soft filtered shimmer)
-      const freqs = [55.0, 82.4, 110.2, 220.6];
-      const vols  = [0.22, 0.12, 0.07, 0.025];
-      freqs.forEach((f, i) => {
+      [55.0, 82.4, 110.2, 220.6].forEach((f, i) => {
         const osc = audioCtx.createOscillator();
         const g = audioCtx.createGain();
         const flt = audioCtx.createBiquadFilter();
         osc.type = i < 2 ? 'sawtooth' : 'sine';
         osc.frequency.value = f;
-        flt.type = 'lowpass';
-        flt.frequency.value = i < 2 ? 170 : 620;
-        g.gain.value = vols[i];
-        osc.connect(flt);
-        flt.connect(g);
-        g.connect(audioGain);
+        flt.type = 'lowpass'; flt.frequency.value = i < 2 ? 170 : 620;
+        g.gain.value = [0.22, 0.12, 0.07, 0.025][i];
+        osc.connect(flt); flt.connect(g); g.connect(audioGain);
         osc.start();
       });
-
-      // Subtle filtered air/hyperspace whoosh noise
       const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 2, audioCtx.sampleRate);
       const data = buf.getChannelData(0);
       for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
       const noise = audioCtx.createBufferSource();
-      noise.buffer = buf;
-      noise.loop = true;
+      noise.buffer = buf; noise.loop = true;
       const band = audioCtx.createBiquadFilter();
-      band.type = 'bandpass';
-      band.frequency.value = 340;
-      band.Q.value = 1.4;
-      const ng = audioCtx.createGain();
-      ng.gain.value = 0.035;
-      noise.connect(band);
-      band.connect(ng);
-      ng.connect(audioGain);
+      band.type = 'bandpass'; band.frequency.value = 340; band.Q.value = 1.4;
+      const ng = audioCtx.createGain(); ng.gain.value = 0.035;
+      noise.connect(band); band.connect(ng); ng.connect(audioGain);
       noise.start();
     }
-
     function playJumpSweep(mode) {
       if (!audioOn || !audioCtx) return;
       const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
+      const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
       osc.type = 'triangle';
-      if (mode === 'jump') {
-        osc.frequency.setValueAtTime(95, now);
-        osc.frequency.exponentialRampToValueAtTime(680, now + 0.55);
-      } else {
-        osc.frequency.setValueAtTime(420, now);
-        osc.frequency.exponentialRampToValueAtTime(68, now + 0.65);
-      }
+      osc.frequency.setValueAtTime(mode === 'jump' ? 95 : 420, now);
+      osc.frequency.exponentialRampToValueAtTime(mode === 'jump' ? 680 : 68, now + 0.6);
       g.gain.setValueAtTime(0.001, now);
       g.gain.linearRampToValueAtTime(0.11, now + 0.12);
       g.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
-      osc.connect(g);
-      g.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + 0.75);
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + 0.75);
     }
-
     btnAudio.addEventListener('click', () => {
       initAudio();
       if (!audioCtx) return;
@@ -1501,33 +1402,26 @@
     // 11. MAIN RENDER LOOP
     // =========================================================================
     const clock = new THREE.Clock();
-    const walkFwd = new THREE.Vector3();
-    const walkRight = new THREE.Vector3();
+    const walkFwd = new THREE.Vector3(), walkRight = new THREE.Vector3();
 
     renderer.setAnimationLoop(() => {
       const dt = Math.min(0.05, clock.getDelta());
       hyperUniforms.uTime.value += dt;
-
-      // Update Jump-to-Lightspeed & 3D Star Spears
       updateJumpState(dt);
       updateStarSpears(dt, hyperUniforms.uHyperFactor.value);
 
-      // Subtle animated cockpit LED telemetry pulse
       const t = hyperUniforms.uTime.value;
       for (let i = 0; i < ledAnimMats.length; i++) {
         const m = ledAnimMats[i];
         const ud = m.userData;
-        const glow = 0.82 + 0.18 * Math.sin(t * ud.pulseSpeed + ud.phase);
-        m.color.copy(ud.baseColor).multiplyScalar(glow);
+        const glow = 0.80 + 0.20 * Math.sin(t * ud.pulseSpeed + ud.phase);
+        if (ud.isPBR) m.emissiveIntensity = 1.45 * glow + 0.45;
+        else m.color.copy(ud.baseColor).multiplyScalar(glow);
       }
 
       if (renderer.xr.isPresenting) {
-        if (pendingARAnchor) {
-          anchorWorldToUserXR();
-          pendingARAnchor = false;
-        }
+        if (pendingARAnchor) { anchorWorldToUserXR(); pendingARAnchor = false; }
       } else {
-        // Desktop / Mobile walk movement
         const moveF = (keys.w ? 1 : 0) - (keys.s ? 1 : 0) + joyY;
         const moveR = (keys.d ? 1 : 0) - (keys.a ? 1 : 0) + joyX;
         if (Math.abs(moveF) > 0.02 || Math.abs(moveR) > 0.02) {
@@ -1537,21 +1431,17 @@
           camState.targetPos.addScaledVector(walkFwd, moveF * speed);
           camState.targetPos.addScaledVector(walkRight, moveR * speed);
           clampToFalconInterior(camState.targetPos);
-
-          // Auto-sync Hallway / Cockpit pill indicator based on position
           const inCockpit = camState.targetPos.z < -2.0;
           btnHallway.classList.toggle('active', !inCockpit);
           btnCockpit.classList.toggle('active', inCockpit);
         }
 
-        // Smooth damped camera position & look rotation
         const lerpPos = camState.gliding ? (1.0 - Math.exp(-3.2 * dt)) : (1.0 - Math.exp(-10.0 * dt));
         const lerpRot = 1.0 - Math.exp(-12.0 * dt);
         camState.pos.lerp(camState.targetPos, lerpPos);
         camState.yaw += (camState.targetYaw - camState.yaw) * lerpRot;
         camState.pitch += (camState.targetPitch - camState.pitch) * lerpRot;
 
-        // Subtle organic hyperdrive micro-vibration
         const vibY = Math.sin(t * 24.0) * (0.0012 * hyperUniforms.uHyperFactor.value + cameraShake);
         const vibX = Math.cos(t * 19.0) * (0.0008 * hyperUniforms.uHyperFactor.value + cameraShake * 0.7);
         camera.position.set(camState.pos.x + vibX, camState.pos.y + vibY, camState.pos.z);
@@ -1561,10 +1451,8 @@
         camera.rotation.z = 0;
       }
 
-      // Sync inverse worldRoot matrix for anime cel shader (accurate in BOTH 3D & 1:1 WebXR AR!)
       worldRoot.updateMatrixWorld();
       animeWorldInvUniform.value.copy(worldRoot.matrixWorld).invert();
-
       renderer.render(scene, camera);
     });
 
